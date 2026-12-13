@@ -1,6 +1,6 @@
 import type { BackendApiErrorBody } from '../types/f1';
 
-const DEFAULT_TIMEOUT_MS = 10_000;
+export const DEFAULT_TIMEOUT_MS = 65_000;
 
 export class ApiError extends Error {
   readonly status: number;
@@ -15,7 +15,10 @@ export class ApiError extends Error {
 }
 
 export function getApiBaseUrl(): string {
-  const raw = import.meta.env.VITE_API_BASE_URL;
+  const raw =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? import.meta.env.VITE_API_BASE_URL
+      : undefined;
   if (typeof raw !== 'string') return '';
   return raw.trim().replace(/\/+$/, '');
 }
@@ -23,6 +26,7 @@ export function getApiBaseUrl(): string {
 export async function apiGet<T>(
   path: string,
   signal?: AbortSignal,
+  timeoutMs: number = DEFAULT_TIMEOUT_MS,
 ): Promise<T> {
   const baseUrl = getApiBaseUrl();
   const url = `${baseUrl}${path}`;
@@ -39,10 +43,10 @@ export async function apiGet<T>(
     }
   }
 
-  const timeoutId = window.setTimeout(() => {
+  const timeoutId = globalThis.setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, DEFAULT_TIMEOUT_MS);
+  }, timeoutMs);
 
   let response: Response;
   try {
@@ -70,7 +74,7 @@ export async function apiGet<T>(
       'Unable to reach the F1 Session Alarm backend API.',
     );
   } finally {
-    window.clearTimeout(timeoutId);
+    globalThis.clearTimeout(timeoutId);
     signal?.removeEventListener('abort', onExternalAbort);
   }
 
