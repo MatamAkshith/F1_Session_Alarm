@@ -8,12 +8,14 @@ const INITIAL_OFFSET_MS =
   (4 * 86_400 + 11 * 3_600 + 32 * 60 + 8) * 1000;
 
 export const mockCalendarData: CalendarPageData = {
+  season: 2026,
   nextSession: {
     grandPrixName: 'Australian Grand Prix',
     tftGrandPrixLabel: 'AUSTRALIAN GP',
     sessionType: 'RACE',
     circuitLocation: 'Albert Park Circuit • Melbourne, Australia',
     status: 'confirmed',
+    statusLabel: 'CONFIRMED',
     startTimeLabel: 'SUN, MAR 15 • 15:00 AEDT (LOCAL)',
     tftStartTimeLabel: 'SUN MAR 15 • 15:00',
     targetTimestamp: new Date(Date.now() + INITIAL_OFFSET_MS).toISOString(),
@@ -27,9 +29,8 @@ export const mockCalendarData: CalendarPageData = {
       circuitName: 'Shanghai International Circuit',
       sessionCountLabel: '5 SESSIONS',
       isSprint: true,
-      imageUrl:
-        'https://lh3.googleusercontent.com/aida/ALJJyrAjuUQt6jzETbbM4BbTSVEbD3DXV7JWrIQamLdKqu9-JWMekX3SL7A-EHegZactn5DVNNU1yvFFKKQi9vCVsfk5ymRAnTIxa5yiHfe9YxVf2t4GkhXZrg7s6HxUPBDXEENcSKeD7JiyjLBACNNFzX3YKDU2lw1JTulnZZz839yNXvAmLdMqvdAFWAkAyvkTPQGL1n5FMbfAAVEdXxfBALO2EH_ZwbcR1Ftf3sc8wZJ66oswnkMUnw',
-      imageAlt: 'Shanghai International Circuit at dusk',
+      imageUrl: '/images/circuits/shanghai-circuit.jpg',
+      imageAlt: 'Shanghai International Circuit main grandstand and track',
     },
     {
       id: 'japan-2026',
@@ -39,9 +40,8 @@ export const mockCalendarData: CalendarPageData = {
       circuitName: 'Suzuka International Racing Course',
       sessionCountLabel: '5 SESSIONS',
       isSprint: false,
-      imageUrl:
-        'https://lh3.googleusercontent.com/aida/ALJJyrAmELoLlkjya2EFVBGt49FvRzAZHDF2ujv0JrEqI8OTAVfiLS33q8TQz-FU0O4FmtZlxWOiBWWbXVu38kMJrLNW9rLKxJZn5L9392u2D1EtRzSpjN86l9Dc6LQs3S8vgocTckEO3d-36L-8M8UCaXdSavU2T7RyTroHO_mqaIEy0ymVfWJyEf6gFZnqq8wVtNKm7Q1u_bUW7edQ1BGifVQo0YNTzciQ3T96UIR4N6MByTvYxyLY',
-      imageAlt: 'Suzuka International Racing Course at twilight',
+      imageUrl: '/images/circuits/suzuka-circuit.jpg',
+      imageAlt: 'Aerial view of Suzuka International Racing Course',
     },
     {
       id: 'bahrain-2026',
@@ -51,9 +51,8 @@ export const mockCalendarData: CalendarPageData = {
       circuitName: 'Bahrain International Circuit',
       sessionCountLabel: '5 SESSIONS',
       isSprint: false,
-      imageUrl:
-        'https://lh3.googleusercontent.com/aida/ALJJyrDiMD_dOC-YjHamaEaw7oZIL4RSEt0U6wUe2KRIraHzmwa6PwNpctTwYEA6j1UsiuY-trulg2A5fmcJXbqZzMwDohPeaHsrEelJpFGDM0eDiJ7P6tFqKn2I7A3RP-LHiSNalNbVUNOiM1kWVTpv0DsNolQcrJelW0R6in9gl-8NZ3y2qyHLb94fJifskcnrPwxcup9zJ1qrr4BoQ9oeuF0kbMGVneJ_oTOJi5MGOj3XSEcinEZ_m3V_nw',
-      imageAlt: 'Bahrain International Circuit floodlit at night',
+      imageUrl: '/images/circuits/bahrain-circuit.jpg',
+      imageAlt: 'Bahrain International Circuit pit straight and grandstand',
     },
   ],
   schedules: {
@@ -68,6 +67,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Fri, Mar 13',
           timeLabel: '12:30',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'aus-fp2',
@@ -75,6 +75,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Fri, Mar 13',
           timeLabel: '16:00',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'aus-fp3',
@@ -82,6 +83,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Sat, Mar 14',
           timeLabel: '12:30',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'aus-quali',
@@ -89,6 +91,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Sat, Mar 14',
           timeLabel: '16:00',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'aus-race',
@@ -96,6 +99,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Sun, Mar 15',
           timeLabel: '15:00',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
           isPrimary: true,
         },
       ],
@@ -111,6 +115,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Fri, Mar 20',
           timeLabel: '11:30',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'chn-sq',
@@ -118,6 +123,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Fri, Mar 20',
           timeLabel: '15:30',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'chn-sprint',
@@ -125,6 +131,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Sat, Mar 21',
           timeLabel: '11:00',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'chn-quali',
@@ -132,6 +139,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Sat, Mar 21',
           timeLabel: '15:00',
           status: 'confirmed',
+          statusLabel: 'CONFIRMED',
         },
         {
           id: 'chn-race',
@@ -139,6 +147,7 @@ export const mockCalendarData: CalendarPageData = {
           dayLabel: 'Sun, Mar 22',
           timeLabel: '--:--',
           status: 'tba',
+          statusLabel: 'TBA',
           isPrimary: true,
         },
       ],
@@ -165,16 +174,15 @@ export const mockCalendarData: CalendarPageData = {
     },
   ],
   device: {
-    heroImageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDq0bOxuQ8UjjiuvXA9QBjW8xs9z2IrOIy6wievEdCQTeeN-gsUx3mWURV210qehnz6FjtKCCTpHtkgZE1s_ZrisvgwsZ_fJAUKH70CEbE_P8I4Bdp51gQrrAi-wNr7b3gVBZAmnKOgYFf95pD8J6SuM5YMB0fJnJaRAwWyoyCdk7lgDvK24Y0aEuvkn0TFh0aaW72NYdTs2JVFJn2mTE64Q1s-pi4eXLbe7lVXIRUSBQBhOTc',
+    heroImageUrl: '/images/device/desk-unit-hero.svg',
     heroImageAlt:
-      'F1 Session Alarm compact desk hardware with rectangular TFT display showing upcoming session and countdown',
-    showcaseImageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA_dDfCC33nfKsIlOJX80wum9juCzptD7YexERWvdnPizegkIVd_TMcJA4f5jZUp0hIhjzbhQNRY_pYL4uoOoiadUXQzUOk4V38c2mbiezsZ2s6JHTz3uWj0o48nb-k27h8k6-qyJb-a-r3zuZVQPrvONtIZts7NAQO-CtGx16rz6j6l51Qb8U09L7DUtRhwLSzp5M1qqob14jPEfZf52cQFOUAIeBbtsHV8vIeQ6r6JTcPTdjPSxjb',
-    showcaseImageAlt: 'Close-up studio photograph of the F1 Session Alarm desk device',
-    alertOffsetLabel: 'DEVICE ARMED • -15 MIN ALERT',
-    tftAlertLabel: 'ALERT -15M',
+      'F1 Session Alarm compact desk hardware technical placeholder showing rectangular TFT display and countdown',
+    showcaseImageUrl: '/images/device/desk-unit-showcase.svg',
+    showcaseImageAlt:
+      'Technical elevation placeholder of the F1 Session Alarm desk device',
+    alertOffsetLabel: 'DEDICATED REMINDER UNIT',
+    tftAlertLabel: 'REMINDER DISPLAY',
     unitLabel: 'DESK UNIT',
-    alarmArmed: true,
+    alarmArmed: false,
   },
 };

@@ -1,3 +1,81 @@
+// ============================================================================
+// Backend API Contract Types (source of truth: F1_Session_Alarm_Backend)
+// ============================================================================
+
+export type BackendSessionType =
+  | 'PRACTICE_1'
+  | 'PRACTICE_2'
+  | 'PRACTICE_3'
+  | 'SPRINT_QUALIFYING'
+  | 'SPRINT'
+  | 'QUALIFYING'
+  | 'RACE';
+
+export type BackendSessionStatus =
+  | 'CONFIRMED'
+  | 'TBA'
+  | 'CANCELLED'
+  | 'RESCHEDULED'
+  | 'COMPLETED';
+
+export type BackendWeekendType = 'standard' | 'sprint' | 'TBA';
+
+export type BackendVerificationStatus =
+  | 'OFFICIAL'
+  | 'THIRD_PARTY'
+  | 'MANUALLY_VERIFIED'
+  | 'SYNTHETIC';
+
+export interface BackendSession {
+  session_id: string;
+  type: BackendSessionType;
+  start_time_utc: string | null;
+  status: BackendSessionStatus;
+}
+
+export interface BackendEvent {
+  event_id: string;
+  round: number;
+  name: string;
+  country: string;
+  circuit: string | null;
+  weekend_type: BackendWeekendType;
+  weekend_start_date: string | null;
+  weekend_end_date: string | null;
+  timezone: string;
+  sessions: BackendSession[];
+}
+
+export interface BackendCalendar {
+  season: number;
+  version: number;
+  last_updated: string;
+  source: string;
+  verification_status: BackendVerificationStatus;
+  events: BackendEvent[];
+}
+
+export interface BackendSeasonsResponse {
+  seasons: number[];
+}
+
+export interface BackendNextSessionResponse {
+  season: number;
+  event: BackendEvent;
+  session: BackendSession;
+}
+
+export interface BackendApiErrorBody {
+  detail?: {
+    code?: string;
+    message?: string;
+  };
+}
+
+// ============================================================================
+// Frontend Presentation Models
+// ============================================================================
+
 export type SessionStatus = 'confirmed' | 'tba';
 
 export type WeekendFormat = 'standard' | 'sprint';
@@ -8,6 +86,7 @@ export interface SessionItem {
   dayLabel: string;
   timeLabel: string;
   status: SessionStatus;
+  statusLabel: string;
   isPrimary?: boolean;
 }
 
@@ -36,10 +115,11 @@ export interface NextSession {
   sessionType: string;
   circuitLocation: string;
   status: SessionStatus;
+  statusLabel: string;
   startTimeLabel: string;
   tftStartTimeLabel: string;
-  /** ISO 8601 timestamp used by the live countdown calculation. */
-  targetTimestamp: string;
+  /** ISO 8601 UTC timestamp, or null when TBA/unconfirmed. */
+  targetTimestamp: string | null;
 }
 
 export interface DeviceShowcaseData {
@@ -61,9 +141,10 @@ export interface HowItWorksStep {
 }
 
 export interface CalendarPageData {
-  nextSession: NextSession;
+  season: number | null;
+  nextSession: NextSession | null;
   upcomingWeekends: RaceWeekend[];
-  schedules: Record<WeekendFormat, WeekendSchedule>;
+  schedules: Partial<Record<WeekendFormat, WeekendSchedule>>;
   device: DeviceShowcaseData;
   howItWorks: HowItWorksStep[];
 }

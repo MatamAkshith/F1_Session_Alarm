@@ -1,9 +1,10 @@
 import type { DeviceShowcaseData, NextSession } from '../types/f1';
 import { Countdown } from './Countdown';
+import { SafeImage } from './SafeImage';
 
 interface DeviceShowcaseSectionProps {
   device: DeviceShowcaseData;
-  nextSession: NextSession;
+  nextSession: NextSession | null;
 }
 
 export function DeviceShowcaseSection({
@@ -17,11 +18,12 @@ export function DeviceShowcaseSection({
     >
       <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section-sm md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-          <div className="rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
-            <img
+          <div className="rounded-lg overflow-hidden border border-outline-variant bg-surface-container aspect-video">
+            <SafeImage
               src={device.showcaseImageUrl}
               alt={device.showcaseImageAlt}
-              className="w-full aspect-video object-cover"
+              fallbackTitle="DESK UNIT"
+              className="w-full h-full object-cover object-center"
               loading="lazy"
             />
           </div>
@@ -48,33 +50,33 @@ export function DeviceShowcaseSection({
               <span className="font-mono text-label-sm uppercase text-on-surface-variant">
                 TFT DISPLAY PREVIEW
               </span>
-              <span className="inline-flex items-center gap-gutter-xs font-mono text-label-sm uppercase text-confirmed">
+              <span className="inline-flex items-center gap-gutter-xs font-mono text-label-sm uppercase text-on-surface-variant">
                 <span
-                  className="w-2 h-2 rounded-full bg-confirmed"
+                  className="w-2 h-2 rounded-full bg-primary-container"
                   aria-hidden="true"
                 />
-                {device.alarmArmed ? 'ALARM ARMED' : 'STANDBY'}
+                DESK COMPANION
               </span>
             </div>
 
             <div className="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
               <div className="flex items-center justify-between gap-gutter-sm">
                 <span className="font-mono text-label-sm uppercase text-accent-text">
-                  {nextSession.tftGrandPrixLabel}
+                  {nextSession?.tftGrandPrixLabel ?? 'NEXT SESSION'}
                 </span>
                 <span className="font-mono text-label-sm uppercase text-on-surface">
-                  {nextSession.sessionType}
+                  {nextSession?.sessionType ?? 'TBA'}
                 </span>
               </div>
 
               <Countdown
-                targetTimestamp={nextSession.targetTimestamp}
+                targetTimestamp={nextSession?.targetTimestamp ?? null}
                 variant="tft"
               />
 
               <div className="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
                 <span className="font-mono text-label-sm text-on-surface-variant tabular-nums">
-                  {nextSession.tftStartTimeLabel}
+                  {nextSession?.tftStartTimeLabel ?? 'AWAITING SCHEDULE'}
                 </span>
                 <span className="font-mono text-label-sm text-on-surface-variant">
                   {device.tftAlertLabel}

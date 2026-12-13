@@ -6,7 +6,9 @@ import { StatusBadge } from './StatusBadge';
 interface SessionScheduleSectionProps {
   selectedFormat: WeekendFormat;
   onSelectFormat: (format: WeekendFormat) => void;
-  schedules: Record<WeekendFormat, WeekendSchedule>;
+  schedules: Partial<Record<WeekendFormat, WeekendSchedule>>;
+  isLoading: boolean;
+  errorMessage?: string | null;
 }
 
 const FORMAT_TABS: { id: WeekendFormat; label: string }[] = [
@@ -18,6 +20,8 @@ export function SessionScheduleSection({
   selectedFormat,
   onSelectFormat,
   schedules,
+  isLoading,
+  errorMessage,
 }: SessionScheduleSectionProps) {
   const activeSchedule = schedules[selectedFormat];
 
@@ -102,64 +106,84 @@ export function SessionScheduleSection({
               transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
               className="bg-surface-container border border-outline-variant rounded-md overflow-hidden"
             >
-              <div className="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-container-high">
-                <span className="font-headline text-headline-sm text-on-surface">
-                  {activeSchedule.grandPrixTitle}
-                </span>
-                <span className="font-mono text-label-sm uppercase text-on-surface-variant">
-                  {activeSchedule.timezoneLabel}
-                </span>
-              </div>
-
-              <div className="divide-y divide-outline-variant">
-                {activeSchedule.sessions.map((session) => (
-                  <div
-                    key={session.id}
-                    className={`px-gutter-md sm:px-gutter-lg py-gutter-md grid grid-cols-12 items-center gap-gutter-sm sm:gap-gutter-md ${
-                      session.isPrimary ? 'bg-surface-container-high' : ''
-                    }`}
-                  >
-                    <div className="col-span-12 sm:col-span-5 flex items-center gap-gutter-sm">
-                      {session.isPrimary && (
-                        <span
-                          className="w-1.5 h-5 bg-primary-container rounded-sm shrink-0"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="font-headline text-headline-sm text-on-surface">
-                        {session.name}
-                      </span>
-                    </div>
-
-                    <span
-                      className={`col-span-5 sm:col-span-3 font-mono text-mono-md tabular-nums ${
-                        session.isPrimary
-                          ? 'text-on-surface'
-                          : 'text-on-surface-variant'
-                      }`}
-                    >
-                      {session.dayLabel}
+              {isLoading ? (
+                <div className="p-gutter-xl">
+                  <div className="h-48 bg-surface-container-high rounded animate-pulse" />
+                </div>
+              ) : !activeSchedule ? (
+                <div className="p-gutter-xl flex flex-col gap-gutter-xs">
+                  <span className="font-mono text-label-sm uppercase text-tba">
+                    {errorMessage ? 'SCHEDULE UNAVAILABLE' : 'NO MATCHING WEEKEND'}
+                  </span>
+                  <p className="font-body text-body-md text-on-surface-variant">
+                    {errorMessage
+                      ? errorMessage
+                      : `No upcoming ${selectedFormat} weekend schedule is available in the published calendar.`}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-container-high">
+                    <span className="font-headline text-headline-sm text-on-surface">
+                      {activeSchedule.grandPrixTitle}
                     </span>
-
-                    <span
-                      className={`col-span-3 sm:col-span-2 font-mono text-mono-md tabular-nums ${
-                        session.status === 'tba'
-                          ? 'text-on-surface-variant'
-                          : 'text-on-surface'
-                      }`}
-                    >
-                      {session.timeLabel}
+                    <span className="font-mono text-label-sm uppercase text-on-surface-variant">
+                      {activeSchedule.timezoneLabel}
                     </span>
-
-                    <div className="col-span-4 sm:col-span-2 flex justify-end">
-                      <StatusBadge
-                        status={session.status}
-                        surfaceVariant={session.isPrimary ? 'base' : 'high'}
-                      />
-                    </div>
                   </div>
-                ))}
-              </div>
+
+                  <div className="divide-y divide-outline-variant">
+                    {activeSchedule.sessions.map((session) => (
+                      <div
+                        key={session.id}
+                        className={`px-gutter-md sm:px-gutter-lg py-gutter-md grid grid-cols-12 items-center gap-gutter-sm sm:gap-gutter-md ${
+                          session.isPrimary ? 'bg-surface-container-high' : ''
+                        }`}
+                      >
+                        <div className="col-span-12 sm:col-span-5 flex items-center gap-gutter-sm">
+                          {session.isPrimary && (
+                            <span
+                              className="w-1.5 h-5 bg-primary-container rounded-sm shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="font-headline text-headline-sm text-on-surface">
+                            {session.name}
+                          </span>
+                        </div>
+
+                        <span
+                          className={`col-span-5 sm:col-span-3 font-mono text-mono-md tabular-nums ${
+                            session.isPrimary
+                              ? 'text-on-surface'
+                              : 'text-on-surface-variant'
+                          }`}
+                        >
+                          {session.dayLabel}
+                        </span>
+
+                        <span
+                          className={`col-span-3 sm:col-span-2 font-mono text-mono-md tabular-nums ${
+                            session.status === 'tba'
+                              ? 'text-on-surface-variant'
+                              : 'text-on-surface'
+                          }`}
+                        >
+                          {session.timeLabel}
+                        </span>
+
+                        <div className="col-span-4 sm:col-span-2 flex justify-end">
+                          <StatusBadge
+                            status={session.status}
+                            label={session.statusLabel}
+                            surfaceVariant={session.isPrimary ? 'base' : 'high'}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

@@ -2,12 +2,14 @@ import type { SessionStatus } from '../types/f1';
 
 interface StatusBadgeProps {
   status: SessionStatus;
+  label?: string;
   showDot?: boolean;
   surfaceVariant?: 'high' | 'base';
 }
 
 export function StatusBadge({
   status,
+  label,
   showDot = false,
   surfaceVariant = 'high',
 }: StatusBadgeProps) {
@@ -32,7 +34,7 @@ export function StatusBadge({
           aria-hidden="true"
         />
       )}
-      <span>{isConfirmed ? 'CONFIRMED' : 'TBA'}</span>
+      <span>{label ?? (isConfirmed ? 'CONFIRMED' : 'TBA')}</span>
     </span>
   );
 }

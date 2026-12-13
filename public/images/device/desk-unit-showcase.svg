@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-label="F1 Session Alarm desk device technical elevation placeholder">
+  <rect width="960" height="540" fill="#0B0C0E" />
+  <!-- Subtle technical grid -->
+  <g stroke="#1B1C1E" stroke-width="1">
+    <line x1="0" y1="135" x2="960" y2="135" />
+    <line x1="0" y1="270" x2="960" y2="270" />
+    <line x1="0" y1="405" x2="960" y2="405" />
+    <line x1="240" y1="0" x2="240" y2="540" />
+    <line x1="480" y1="0" x2="480" y2="540" />
+    <line x1="720" y1="0" x2="720" y2="540" />
+  </g>
+
+  <!-- Dimension guides -->
+  <line x1="120" y1="435" x2="840" y2="435" stroke="#303032" stroke-width="1.5" />
+
+  <!-- Outer enclosure -->
+  <rect x="220" y="95" width="520" height="315" rx="16" fill="#16171A" stroke="#303032" stroke-width="2" />
+  <rect x="236" y="111" width="488" height="283" rx="10" fill="#111214" stroke="#242528" stroke-width="1.5" />
+
+  <!-- Stand -->
+  <path d="M330 410H630L655 435H305L330 410Z" fill="#1B1C1E" stroke="#303032" stroke-width="1.5" />
+
+  <!-- Rectangular TFT panel -->
+  <rect x="272" y="142" width="416" height="221" rx="6" fill="#0B0C0E" stroke="#303032" stroke-width="1.5" />
+  <rect x="292" y="162" width="4" height="22" rx="1" fill="#E10600" />
+  <text x="306" y="178" fill="#F2F0F3" font-family="monospace" font-size="14" font-weight="600" letter-spacing="1.5">DESK UNIT • TFT DISPLAY</text>
+  <circle cx="662" cy="173" r="4.5" fill="#22C55E" />
+
+  <line x1="292" y1="196" x2="668" y2="196" stroke="#242528" stroke-width="1" />
+
+  <text x="292" y="232" fill="#ABABAD" font-family="monospace" font-size="13" letter-spacing="1.2">DEDICATED F1 SESSION CLOCK</text>
+  <text x="292" y="274" fill="#F2F0F3" font-family="monospace" font-size="30" font-weight="600" letter-spacing="1">LIGHTS OUT READY</text>
+  <text x="292" y="308" fill="#FF5540" font-family="monospace" font-size="13" font-weight="600" letter-spacing="1.2">ALARM ARMED • -15 MIN</text>
+
+  <line x1="292" y1="328" x2="668" y2="328" stroke="#242528" stroke-width="1" />
+  <text x="292" y="350" fill="#777779" font-family="monospace" font-size="11" letter-spacing="1.2">PRODUCT PHOTOGRAPH PENDING • TECHNICAL PLACEHOLDER</text>
+</svg>

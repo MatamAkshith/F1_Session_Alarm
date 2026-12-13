@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="F1 Session Alarm desk unit technical product placeholder">
+  <rect width="800" height="600" fill="#0B0C0E" />
+  <!-- Subtle technical grid -->
+  <g stroke="#1B1C1E" stroke-width="1">
+    <line x1="0" y1="150" x2="800" y2="150" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="450" x2="800" y2="450" />
+    <line x1="200" y1="0" x2="200" y2="600" />
+    <line x1="400" y1="0" x2="400" y2="600" />
+    <line x1="600" y1="0" x2="600" y2="600" />
+  </g>
+
+  <!-- Desk surface horizon -->
+  <line x1="80" y1="470" x2="720" y2="470" stroke="#303032" stroke-width="1.5" />
+
+  <!-- Hardware enclosure -->
+  <rect x="170" y="130" width="460" height="310" rx="16" fill="#16171A" stroke="#303032" stroke-width="2" />
+  <rect x="186" y="146" width="428" height="278" rx="10" fill="#111214" stroke="#242528" stroke-width="1.5" />
+
+  <!-- Base stand -->
+  <path d="M270 440H530L555 470H245L270 440Z" fill="#1B1C1E" stroke="#303032" stroke-width="1.5" />
+
+  <!-- Rectangular TFT Display Bezel -->
+  <rect x="216" y="176" width="368" height="218" rx="6" fill="#0B0C0E" stroke="#303032" stroke-width="1.5" />
+
+  <!-- TFT Screen Content -->
+  <rect x="232" y="192" width="4" height="22" rx="1" fill="#E10600" />
+  <text x="246" y="208" fill="#F2F0F3" font-family="monospace" font-size="14" font-weight="600" letter-spacing="1.5">F1 SESSION ALARM</text>
+  <circle cx="556" cy="203" r="4" fill="#22C55E" />
+
+  <line x1="232" y1="226" x2="568" y2="226" stroke="#242528" stroke-width="1" />
+
+  <text x="232" y="256" fill="#FF5540" font-family="monospace" font-size="13" font-weight="600" letter-spacing="1.2">NEXT SESSION • RACE</text>
+  <text x="232" y="294" fill="#F2F0F3" font-family="monospace" font-size="28" font-weight="600" letter-spacing="1">04D 11H 32M</text>
+  <text x="232" y="324" fill="#ABABAD" font-family="monospace" font-size="13" letter-spacing="1">AUSTRALIAN GP • -15M ALERT</text>
+
+  <line x1="232" y1="346" x2="568" y2="346" stroke="#242528" stroke-width="1" />
+  <text x="232" y="372" fill="#777779" font-family="monospace" font-size="11" letter-spacing="1.2">HARDWARE PHOTOGRAPH PLACEHOLDER</text>
+</svg>

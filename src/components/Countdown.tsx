@@ -7,11 +7,21 @@ interface CountdownParts {
   seconds: string;
 }
 
+const UNKNOWN_PARTS: CountdownParts = {
+  days: '--',
+  hours: '--',
+  minutes: '--',
+  seconds: '--',
+};
+
 function padTwo(value: number): string {
   return value < 10 ? `0${value}` : String(value);
 }
 
 function calculateRemaining(targetMs: number): CountdownParts {
+  if (!Number.isFinite(targetMs)) {
+    return UNKNOWN_PARTS;
+  }
   const diffSeconds = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
   const days = Math.floor(diffSeconds / 86_400);
   const hours = Math.floor((diffSeconds % 86_400) / 3_600);
@@ -27,7 +37,7 @@ function calculateRemaining(targetMs: number): CountdownParts {
 }
 
 interface CountdownProps {
-  targetTimestamp: string;
+  targetTimestamp: string | null;
   variant?: 'hero' | 'tft';
 }
 
@@ -35,12 +45,17 @@ export function Countdown({
   targetTimestamp,
   variant = 'hero',
 }: CountdownProps) {
-  const targetMs = new Date(targetTimestamp).getTime();
+  const targetMs = targetTimestamp ? new Date(targetTimestamp).getTime() : NaN;
   const [remaining, setRemaining] = useState<CountdownParts>(() =>
     calculateRemaining(targetMs),
   );
 
   useEffect(() => {
+    if (!Number.isFinite(targetMs)) {
+      setRemaining(UNKNOWN_PARTS);
+      return;
+    }
+
     setRemaining(calculateRemaining(targetMs));
 
     const timerId = window.setInterval(() => {
