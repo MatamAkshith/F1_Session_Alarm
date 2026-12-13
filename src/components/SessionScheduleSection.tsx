@@ -1,56 +1,23 @@
-import type { KeyboardEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import type { WeekendFormat, WeekendSchedule } from '../types/f1';
+import type { WeekendSchedule } from '../types/f1';
 import { StatusBadge } from './StatusBadge';
 
 interface SessionScheduleSectionProps {
-  selectedFormat: WeekendFormat;
   selectedEventId: string | null;
-  onSelectFormat: (format: WeekendFormat) => void;
-  schedules: Partial<Record<WeekendFormat, WeekendSchedule>>;
-  schedulesByEventId?: Record<string, WeekendSchedule>;
+  schedulesByEventId: Record<string, WeekendSchedule>;
   isLoading: boolean;
   errorMessage?: string | null;
 }
 
-const FORMAT_TABS: { id: WeekendFormat; label: string }[] = [
-  { id: 'standard', label: 'Standard Weekend' },
-  { id: 'sprint', label: 'Sprint Weekend' },
-];
-
 export function SessionScheduleSection({
-  selectedFormat,
   selectedEventId,
-  onSelectFormat,
-  schedules,
   schedulesByEventId,
   isLoading,
   errorMessage,
 }: SessionScheduleSectionProps) {
-  const selectedEventSchedule =
-    selectedEventId && schedulesByEventId
-      ? schedulesByEventId[selectedEventId]
-      : undefined;
-  const activeSchedule =
-    selectedEventSchedule?.format === selectedFormat
-      ? selectedEventSchedule
-      : schedules[selectedFormat];
-
-  function handleTabKeyDown(
-    event: KeyboardEvent<HTMLButtonElement>,
-    currentIndex: number,
-  ) {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      const nextIndex =
-        event.key === 'ArrowRight'
-          ? (currentIndex + 1) % FORMAT_TABS.length
-          : (currentIndex - 1 + FORMAT_TABS.length) % FORMAT_TABS.length;
-      const nextFormat = FORMAT_TABS[nextIndex].id;
-      onSelectFormat(nextFormat);
-      document.getElementById(`tab-${nextFormat}`)?.focus();
-    }
-  }
+  const activeSchedule = selectedEventId
+    ? schedulesByEventId[selectedEventId]
+    : undefined;
 
   return (
     <section
@@ -61,56 +28,41 @@ export function SessionScheduleSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-mono text-label-lg uppercase text-accent-text">
-              WEEKEND FORMATS
+              WEEKEND SCHEDULE
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
               Session Schedule
             </h2>
           </div>
           <p className="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
-            Switch between Standard and Sprint weekend formats to inspect
+            Select any Grand Prix weekend above to inspect its official
             session order, local start times, and confirmation status.
           </p>
         </div>
 
         <div className="flex flex-col gap-gutter-lg">
-          <div
-            role="tablist"
-            aria-label="Weekend format"
-            className="inline-flex p-1 bg-surface-container border border-outline-variant rounded self-start max-w-full overflow-x-auto"
-          >
-            {FORMAT_TABS.map((tab, index) => {
-              const isSelected = selectedFormat === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  aria-selected={isSelected}
-                  aria-controls={`panel-${tab.id}`}
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => onSelectFormat(tab.id)}
-                  onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`px-gutter-md py-2 rounded-sm font-mono text-label-lg uppercase whitespace-nowrap transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
-                    isSelected
-                      ? 'bg-primary text-on-primary'
-                      : 'text-on-surface-variant hover:text-on-surface'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          {!isLoading && activeSchedule && (
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <span className="px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant font-mono text-label-sm uppercase text-on-surface-variant">
+                {activeSchedule.roundLabel}
+              </span>
+              <span
+                className={`px-2.5 py-1 rounded-sm font-mono text-label-sm uppercase ${
+                  activeSchedule.format === 'sprint'
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-container border border-outline-variant text-on-surface'
+                }`}
+              >
+                {activeSchedule.format === 'sprint'
+                  ? 'SPRINT WEEKEND'
+                  : 'STANDARD WEEKEND'}
+              </span>
+            </div>
+          )}
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={`${selectedFormat}-${selectedEventId ?? 'default'}`}
-              role="tabpanel"
-              id={`panel-${selectedFormat}`}
-              aria-labelledby={`tab-${selectedFormat}`}
-              tabIndex={0}
+              key={selectedEventId ?? 'empty'}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
@@ -124,12 +76,12 @@ export function SessionScheduleSection({
               ) : !activeSchedule ? (
                 <div className="p-gutter-xl flex flex-col gap-gutter-xs">
                   <span className="font-mono text-label-sm uppercase text-tba">
-                    {errorMessage ? 'SCHEDULE UNAVAILABLE' : 'NO MATCHING WEEKEND'}
+                    {errorMessage ? 'SCHEDULE UNAVAILABLE' : 'NO EVENT SELECTED'}
                   </span>
                   <p className="font-body text-body-md text-on-surface-variant">
                     {errorMessage
                       ? errorMessage
-                      : `No upcoming ${selectedFormat} weekend schedule is available in the published calendar.`}
+                      : 'Select a Grand Prix weekend to view its session schedule.'}
                   </p>
                 </div>
               ) : (

@@ -10,22 +10,20 @@ import { UpcomingWeekendsSection } from './components/UpcomingWeekendsSection';
 import { mockCalendarData } from './data/mockCalendar';
 import { ApiError } from './services/api';
 import { calendarService } from './services/calendarService';
-import type { CalendarPageData, WeekendFormat } from './types/f1';
+import type { CalendarPageData } from './types/f1';
 
 export function App() {
   const [data, setData] = useState<CalendarPageData>({
     season: null,
+    defaultEventId: null,
     nextSession: null,
     upcomingWeekends: [],
-    schedules: {},
     schedulesByEventId: {},
     device: mockCalendarData.device,
     howItWorks: mockCalendarData.howItWorks,
   });
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [selectedFormat, setSelectedFormat] =
-    useState<WeekendFormat>('sprint');
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,10 +33,8 @@ export function App() {
       .fetchLiveCalendarPageData(controller.signal)
       .then((loaded) => {
         setData(loaded);
+        setSelectedEventId(loaded.defaultEventId);
         setErrorMessage(null);
-        if (!loaded.schedules.sprint && loaded.schedules.standard) {
-          setSelectedFormat('standard');
-        }
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -58,16 +54,6 @@ export function App() {
       controller.abort();
     };
   }, []);
-
-  function handleSelectWeekend(weekendId: string, format: WeekendFormat) {
-    setSelectedEventId(weekendId);
-    setSelectedFormat(format);
-  }
-
-  function handleSelectFormat(format: WeekendFormat) {
-    setSelectedEventId(null);
-    setSelectedFormat(format);
-  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -99,15 +85,13 @@ export function App() {
           <UpcomingWeekendsSection
             season={data.season}
             weekends={data.upcomingWeekends}
+            selectedEventId={selectedEventId}
             isLoading={isLoading}
             errorMessage={errorMessage}
-            onSelectWeekend={handleSelectWeekend}
+            onSelectWeekend={setSelectedEventId}
           />
           <SessionScheduleSection
-            selectedFormat={selectedFormat}
             selectedEventId={selectedEventId}
-            onSelectFormat={handleSelectFormat}
-            schedules={data.schedules}
             schedulesByEventId={data.schedulesByEventId}
             isLoading={isLoading}
             errorMessage={errorMessage}

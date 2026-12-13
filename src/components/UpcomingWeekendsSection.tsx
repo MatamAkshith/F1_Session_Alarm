@@ -1,19 +1,21 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { RaceWeekend, WeekendFormat } from '../types/f1';
+import type { RaceWeekend } from '../types/f1';
 import { SafeImage } from './SafeImage';
 
 interface UpcomingWeekendsSectionProps {
   season: number | null;
   weekends: RaceWeekend[];
+  selectedEventId: string | null;
   isLoading: boolean;
   errorMessage?: string | null;
-  onSelectWeekend?: (weekendId: string, format: WeekendFormat) => void;
+  onSelectWeekend?: (weekendId: string) => void;
 }
 
 export function UpcomingWeekendsSection({
   season,
   weekends,
+  selectedEventId,
   isLoading,
   errorMessage,
   onSelectWeekend,
@@ -73,61 +75,64 @@ export function UpcomingWeekendsSection({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            {visibleWeekends.map((weekend) => (
-              <a
-                key={weekend.id}
-                href="#schedule"
-                onClick={() =>
-                  onSelectWeekend?.(
-                    weekend.id,
-                    weekend.isSprint ? 'sprint' : 'standard',
-                  )
-                }
-                className="group flex flex-col h-full bg-surface-container hover:bg-surface-container-high border border-outline-variant hover:border-outline rounded-md overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-              >
-                <div className="relative aspect-video w-full bg-secondary overflow-hidden p-gutter-md">
-                  <SafeImage
-                    src={weekend.imageUrl}
-                    alt={weekend.imageAlt}
-                    fallbackTitle={weekend.roundLabel}
-                    className="w-full h-full object-contain object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
-                    loading="lazy"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-surface-container-lowest text-on-surface font-mono text-label-sm uppercase border border-outline-variant">
-                    {weekend.roundLabel}
-                  </span>
-                  {weekend.isSprint && (
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-sm bg-primary text-on-primary font-mono text-label-sm uppercase">
-                      SPRINT
+            {visibleWeekends.map((weekend) => {
+              const isSelected = weekend.id === selectedEventId;
+              return (
+                <a
+                  key={weekend.id}
+                  href="#schedule"
+                  aria-current={isSelected ? 'true' : undefined}
+                  onClick={() => onSelectWeekend?.(weekend.id)}
+                  className={`group flex flex-col h-full bg-surface-container hover:bg-surface-container-high border rounded-md overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
+                    isSelected
+                      ? 'border-primary-container'
+                      : 'border-outline-variant hover:border-outline'
+                  }`}
+                >
+                  <div className="relative aspect-video w-full bg-secondary overflow-hidden p-gutter-md">
+                    <SafeImage
+                      src={weekend.imageUrl}
+                      alt={weekend.imageAlt}
+                      fallbackTitle={weekend.roundLabel}
+                      className="w-full h-full object-contain object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
+                      loading="lazy"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-surface-container-lowest text-on-surface font-mono text-label-sm uppercase border border-outline-variant">
+                      {weekend.roundLabel}
                     </span>
-                  )}
-                </div>
+                    {weekend.isSprint && (
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-sm bg-primary text-on-primary font-mono text-label-sm uppercase">
+                        SPRINT
+                      </span>
+                    )}
+                  </div>
 
-                <div className="flex flex-col flex-1 p-gutter-lg gap-gutter-md">
-                  <header className="flex flex-col gap-gutter-xs">
-                    <span className="font-mono text-label-sm uppercase text-accent-text">
-                      {weekend.countryDateLabel}
-                    </span>
-                    <h3 className="font-headline text-headline-md text-on-surface">
-                      {weekend.grandPrixName}
-                    </h3>
-                    <p className="font-body text-body-sm text-on-surface-variant">
-                      {weekend.circuitName}
-                    </p>
-                  </header>
+                  <div className="flex flex-col flex-1 p-gutter-lg gap-gutter-md">
+                    <header className="flex flex-col gap-gutter-xs">
+                      <span className="font-mono text-label-sm uppercase text-accent-text">
+                        {weekend.countryDateLabel}
+                      </span>
+                      <h3 className="font-headline text-headline-md text-on-surface">
+                        {weekend.grandPrixName}
+                      </h3>
+                      <p className="font-body text-body-sm text-on-surface-variant">
+                        {weekend.circuitName}
+                      </p>
+                    </header>
 
-                  <footer className="mt-auto pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
-                    <span className="font-mono text-label-sm text-on-surface-variant tabular-nums">
-                      {weekend.sessionCountLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-label-sm uppercase text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
-                      Weekend Schedule
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </footer>
-                </div>
-              </a>
-            ))}
+                    <footer className="mt-auto pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                      <span className="font-mono text-label-sm text-on-surface-variant tabular-nums">
+                        {weekend.sessionCountLabel}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-label-sm uppercase text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                        Weekend Schedule
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </footer>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         )}
       </div>

@@ -173,6 +173,7 @@ function mapNextSession(
   }
 
   return {
+    eventId: event.event_id,
     grandPrixName: event.name,
     tftGrandPrixLabel: event.name.replace(/Grand Prix/i, 'GP').toUpperCase(),
     sessionType: SESSION_LABELS[session.type].toUpperCase(),
@@ -242,13 +243,16 @@ function mapWeekendSchedule(
   event: BackendEvent,
   format: WeekendFormat,
 ): WeekendSchedule {
-  const formatTitle = format === 'sprint' ? 'Sprint Format' : 'Standard Format';
+  const formatTitle = format === 'sprint' ? 'Sprint Weekend' : 'Standard Weekend';
   const sampleSession = event.sessions.find((s) => s.start_time_utc);
   const tzAbbr = sampleSession?.start_time_utc
     ? getTimezoneAbbr(sampleSession.start_time_utc, event.timezone)
     : event.timezone;
 
   return {
+    eventId: event.event_id,
+    roundLabel: `ROUND ${String(event.round).padStart(2, '0')}`,
+    grandPrixName: event.name,
     format,
     grandPrixTitle: `${event.name} — ${formatTitle}`,
     timezoneLabel: `LOCAL TIME (${tzAbbr})`,
@@ -285,9 +289,9 @@ export const calendarService = {
     if (seasons.length === 0) {
       return {
         season: null,
+        defaultEventId: null,
         nextSession: null,
         upcomingWeekends: [],
-        schedules: {},
         schedulesByEventId: {},
         device: mockCalendarData.device,
         howItWorks: mockCalendarData.howItWorks,
@@ -313,19 +317,6 @@ export const calendarService = {
     ]);
 
     const upcomingEvents = selectUpcomingEvents(calendar.events);
-    const pool = upcomingEvents.length > 0 ? upcomingEvents : calendar.events;
-
-    const standardEvent = pool.find((e) => e.weekend_type === 'standard');
-    const sprintEvent = pool.find((e) => e.weekend_type === 'sprint');
-
-    const schedules: Partial<Record<WeekendFormat, WeekendSchedule>> = {};
-    if (standardEvent) {
-      schedules.standard = mapWeekendSchedule(standardEvent, 'standard');
-    }
-    if (sprintEvent) {
-      schedules.sprint = mapWeekendSchedule(sprintEvent, 'sprint');
-    }
-
     const schedulesByEventId: Record<string, WeekendSchedule> = {};
     for (const event of calendar.events) {
       const format: WeekendFormat =
@@ -333,11 +324,16 @@ export const calendarService = {
       schedulesByEventId[event.event_id] = mapWeekendSchedule(event, format);
     }
 
+    const nextSession = mapNextSession(nextSessionResult);
+    const upcomingWeekends = upcomingEvents.map(mapRaceWeekend);
+    const defaultEventId =
+      nextSession?.eventId ?? upcomingWeekends[0]?.id ?? null;
+
     return {
       season: calendar.season,
-      nextSession: mapNextSession(nextSessionResult),
-      upcomingWeekends: upcomingEvents.map(mapRaceWeekend),
-      schedules,
+      defaultEventId,
+      nextSession,
+      upcomingWeekends,
       schedulesByEventId,
       device: mockCalendarData.device,
       howItWorks: mockCalendarData.howItWorks,

@@ -96,6 +96,9 @@ export interface SessionItem {
 }
 
 export interface WeekendSchedule {
+  eventId: string;
+  roundLabel: string;
+  grandPrixName: string;
   format: WeekendFormat;
   grandPrixTitle: string;
   timezoneLabel: string;
@@ -115,6 +118,7 @@ export interface RaceWeekend {
 }
 
 export interface NextSession {
+  eventId: string;
   grandPrixName: string;
   tftGrandPrixLabel: string;
   sessionType: string;
@@ -147,10 +151,10 @@ export interface HowItWorksStep {
 
 export interface CalendarPageData {
   season: number | null;
+  defaultEventId: string | null;
   nextSession: NextSession | null;
   upcomingWeekends: RaceWeekend[];
-  schedules: Partial<Record<WeekendFormat, WeekendSchedule>>;
-  schedulesByEventId?: Record<string, WeekendSchedule>;
+  schedulesByEventId: Record<string, WeekendSchedule>;
   device: DeviceShowcaseData;
   howItWorks: HowItWorksStep[];
 }

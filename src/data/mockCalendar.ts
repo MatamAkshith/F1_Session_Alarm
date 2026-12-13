@@ -9,7 +9,9 @@ const INITIAL_OFFSET_MS =
 
 export const mockCalendarData: CalendarPageData = {
   season: 2026,
+  defaultEventId: 'aus-2026',
   nextSession: {
+    eventId: 'aus-2026',
     grandPrixName: 'Australian Grand Prix',
     tftGrandPrixLabel: 'AUSTRALIAN GP',
     sessionType: 'RACE',
@@ -55,10 +57,13 @@ export const mockCalendarData: CalendarPageData = {
       imageAlt: 'Bahrain International Circuit pit straight and grandstand',
     },
   ],
-  schedules: {
-    standard: {
+  schedulesByEventId: {
+    'aus-2026': {
+      eventId: 'aus-2026',
+      roundLabel: 'ROUND 01',
+      grandPrixName: 'Australian Grand Prix',
       format: 'standard',
-      grandPrixTitle: 'Australian Grand Prix — Standard Format',
+      grandPrixTitle: 'Australian Grand Prix — Standard Weekend',
       timezoneLabel: 'LOCAL TIME (AEDT)',
       sessions: [
         {
@@ -104,9 +109,12 @@ export const mockCalendarData: CalendarPageData = {
         },
       ],
     },
-    sprint: {
+    'china-2026': {
+      eventId: 'china-2026',
+      roundLabel: 'ROUND 02',
+      grandPrixName: 'Chinese Grand Prix',
       format: 'sprint',
-      grandPrixTitle: 'Chinese Grand Prix — Sprint Format',
+      grandPrixTitle: 'Chinese Grand Prix — Sprint Weekend',
       timezoneLabel: 'LOCAL TIME (CST)',
       sessions: [
         {
