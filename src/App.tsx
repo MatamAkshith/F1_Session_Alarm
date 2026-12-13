@@ -18,13 +18,15 @@ export function App() {
     nextSession: null,
     upcomingWeekends: [],
     schedules: {},
+    schedulesByEventId: {},
     device: mockCalendarData.device,
     howItWorks: mockCalendarData.howItWorks,
   });
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [selectedFormat, setSelectedFormat] =
-    useState<WeekendFormat>('standard');
+    useState<WeekendFormat>('sprint');
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,6 +36,9 @@ export function App() {
       .then((loaded) => {
         setData(loaded);
         setErrorMessage(null);
+        if (!loaded.schedules.sprint && loaded.schedules.standard) {
+          setSelectedFormat('standard');
+        }
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -53,6 +58,16 @@ export function App() {
       controller.abort();
     };
   }, []);
+
+  function handleSelectWeekend(weekendId: string, format: WeekendFormat) {
+    setSelectedEventId(weekendId);
+    setSelectedFormat(format);
+  }
+
+  function handleSelectFormat(format: WeekendFormat) {
+    setSelectedEventId(null);
+    setSelectedFormat(format);
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -86,12 +101,14 @@ export function App() {
             weekends={data.upcomingWeekends}
             isLoading={isLoading}
             errorMessage={errorMessage}
-            onSelectFormat={setSelectedFormat}
+            onSelectWeekend={handleSelectWeekend}
           />
           <SessionScheduleSection
             selectedFormat={selectedFormat}
-            onSelectFormat={setSelectedFormat}
+            selectedEventId={selectedEventId}
+            onSelectFormat={handleSelectFormat}
             schedules={data.schedules}
+            schedulesByEventId={data.schedulesByEventId}
             isLoading={isLoading}
             errorMessage={errorMessage}
           />

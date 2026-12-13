@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-label="Grand Prix circuit placeholder">
+  <rect width="960" height="540" fill="#0B0C0E" />
+  <g stroke="#1B1C1E" stroke-width="1">
+    <line x1="0" y1="135" x2="960" y2="135" />
+    <line x1="0" y1="270" x2="960" y2="270" />
+    <line x1="0" y1="405" x2="960" y2="405" />
+    <line x1="240" y1="0" x2="240" y2="540" />
+    <line x1="480" y1="0" x2="480" y2="540" />
+    <line x1="720" y1="0" x2="720" y2="540" />
+  </g>
+  <!-- Stylized circuit ribbon -->
+  <path d="M180 350 C 180 210, 310 150, 440 185 C 530 210, 560 130, 670 150 C 770 168, 800 280, 720 340 C 640 400, 500 330, 410 370 C 310 415, 180 420, 180 350 Z" stroke="#303032" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M180 350 C 180 210, 310 150, 440 185" stroke="#E10600" stroke-width="4" stroke-linecap="round" />
+  <circle cx="180" cy="350" r="6" fill="#F2F0F3" />
+  <text x="480" y="476" text-anchor="middle" fill="#777779" font-family="monospace" font-size="13" letter-spacing="1.5">CIRCUIT PREVIEW</text>
+</svg>

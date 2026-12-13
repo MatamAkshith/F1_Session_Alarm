@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { RaceWeekend, WeekendFormat } from '../types/f1';
 import { SafeImage } from './SafeImage';
@@ -7,7 +8,7 @@ interface UpcomingWeekendsSectionProps {
   weekends: RaceWeekend[];
   isLoading: boolean;
   errorMessage?: string | null;
-  onSelectFormat?: (format: WeekendFormat) => void;
+  onSelectWeekend?: (weekendId: string, format: WeekendFormat) => void;
 }
 
 export function UpcomingWeekendsSection({
@@ -15,8 +16,12 @@ export function UpcomingWeekendsSection({
   weekends,
   isLoading,
   errorMessage,
-  onSelectFormat,
+  onSelectWeekend,
 }: UpcomingWeekendsSectionProps) {
+  const [showAll, setShowAll] = useState(false);
+  const visibleWeekends = showAll ? weekends : weekends.slice(0, 3);
+  const hasMore = weekends.length > 3;
+
   return (
     <section id="calendar" className="border-b border-outline-variant">
       <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section-sm md:py-section flex flex-col gap-gutter-xl">
@@ -29,10 +34,21 @@ export function UpcomingWeekendsSection({
               Upcoming Race Weekends
             </h2>
           </div>
-          <p className="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
-            Explore upcoming Grand Prix rounds, weekend formats, and local
-            session schedules.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <p className="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+              Explore upcoming Grand Prix rounds, weekend formats, and local
+              session schedules.
+            </p>
+            {hasMore && (
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="self-start sm:self-auto shrink-0 px-gutter-md py-2 rounded border border-outline-variant hover:border-outline bg-surface-container hover:bg-surface-container-high font-mono text-label-sm uppercase text-on-surface transition-colors duration-state-change"
+              >
+                {showAll ? 'Show Next 3' : `View All ${weekends.length} Rounds`}
+              </button>
+            )}
+          </div>
         </div>
 
         {isLoading ? (
@@ -57,12 +73,15 @@ export function UpcomingWeekendsSection({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            {weekends.map((weekend) => (
+            {visibleWeekends.map((weekend) => (
               <a
                 key={weekend.id}
                 href="#schedule"
                 onClick={() =>
-                  onSelectFormat?.(weekend.isSprint ? 'sprint' : 'standard')
+                  onSelectWeekend?.(
+                    weekend.id,
+                    weekend.isSprint ? 'sprint' : 'standard',
+                  )
                 }
                 className="group flex flex-col h-full bg-surface-container hover:bg-surface-container-high border border-outline-variant hover:border-outline rounded-md overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               >

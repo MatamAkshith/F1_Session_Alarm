@@ -28,10 +28,19 @@ const SESSION_LABELS: Record<BackendSessionType, string> = {
 };
 
 function mapSessionStatus(status: BackendSessionStatus): SessionStatus {
-  if (status === 'CONFIRMED' || status === 'RESCHEDULED' || status === 'COMPLETED') {
-    return 'confirmed';
+  switch (status) {
+    case 'CONFIRMED':
+      return 'confirmed';
+    case 'RESCHEDULED':
+      return 'rescheduled';
+    case 'CANCELLED':
+      return 'cancelled';
+    case 'COMPLETED':
+      return 'completed';
+    case 'TBA':
+    default:
+      return 'tba';
   }
-  return 'tba';
 }
 
 function formatInTimezone(
@@ -93,7 +102,31 @@ function resolveCircuitImage(event: BackendEvent): {
   imageUrl: string;
   imageAlt: string;
 } {
-  const haystack = `${event.event_id} ${event.name} ${event.circuit ?? ''}`.toLowerCase();
+  const haystack =
+    `${event.event_id} ${event.name} ${event.circuit ?? ''}`.toLowerCase();
+
+  if (haystack.includes('bahrain') || haystack.includes('sakhir')) {
+    return {
+      imageUrl: '/images/circuits/bahrain-circuit.jpg',
+      imageAlt: `${event.circuit ?? event.name} pit straight and grandstand`,
+    };
+  }
+  if (haystack.includes('saudi') || haystack.includes('jeddah')) {
+    return {
+      imageUrl: '/images/circuits/jeddah-circuit.png',
+      imageAlt: `${event.circuit ?? event.name} aerial view`,
+    };
+  }
+  if (
+    haystack.includes('australia') ||
+    haystack.includes('albert park') ||
+    haystack.includes('melbourne')
+  ) {
+    return {
+      imageUrl: '/images/circuits/albert-park-circuit.jpg',
+      imageAlt: `${event.circuit ?? event.name} main straight`,
+    };
+  }
   if (haystack.includes('china') || haystack.includes('shanghai')) {
     return {
       imageUrl: '/images/circuits/shanghai-circuit.jpg',
@@ -106,15 +139,10 @@ function resolveCircuitImage(event: BackendEvent): {
       imageAlt: `Aerial view of ${event.circuit ?? event.name}`,
     };
   }
-  if (haystack.includes('bahrain') || haystack.includes('sakhir')) {
-    return {
-      imageUrl: '/images/circuits/bahrain-circuit.jpg',
-      imageAlt: `${event.circuit ?? event.name} pit straight and grandstand`,
-    };
-  }
+
   return {
-    imageUrl: '',
-    imageAlt: `${event.circuit ?? event.name} circuit preview`,
+    imageUrl: '/images/circuits/circuit-fallback.svg',
+    imageAlt: `${event.circuit ?? event.name} circuit graphic`,
   };
 }
 
@@ -123,9 +151,9 @@ function mapNextSession(
 ): NextSession | null {
   if (!payload) return null;
   const { event, session } = payload;
-  const isConfirmed =
+  const isCountdownEligible =
     session.status === 'CONFIRMED' || session.status === 'RESCHEDULED';
-  const startUtc = isConfirmed ? session.start_time_utc : null;
+  const startUtc = isCountdownEligible ? session.start_time_utc : null;
 
   let startTimeLabel = 'TIME TBA';
   let tftStartTimeLabel = 'TIME TBA';
@@ -172,7 +200,7 @@ function mapRaceWeekend(event: BackendEvent): RaceWeekend {
       event.weekend_end_date,
     )}`,
     grandPrixName: event.name,
-    circuitName: event.circuit ?? event.country,
+    circuitName: event.circuit ?? `${event.country} (Circuit TBA)`,
     sessionCountLabel: `${event.sessions.length} SESSIONS`,
     isSprint: event.weekend_type === 'sprint',
     imageUrl,
@@ -185,7 +213,10 @@ function mapSessionItem(
   timeZone: string,
 ): SessionItem {
   const status = mapSessionStatus(session.status);
-  const hasTime = Boolean(session.start_time_utc) && status === 'confirmed';
+  const hasTime =
+    Boolean(session.start_time_utc) &&
+    session.status !== 'TBA' &&
+    session.status !== 'CANCELLED';
 
   return {
     id: session.session_id,
@@ -233,15 +264,16 @@ function selectUpcomingEvents(
   now = new Date(),
 ): BackendEvent[] {
   const todayIso = now.toISOString().slice(0, 10);
-  const upcoming = events.filter((event) => {
-    if (event.weekend_end_date && event.weekend_end_date >= todayIso) {
-      return true;
-    }
-    return event.sessions.some(
-      (s) => s.start_time_utc && Date.parse(s.start_time_utc) > now.getTime(),
-    );
-  });
-  return upcoming.slice(0, 3);
+  return events
+    .filter((event) => {
+      if (event.weekend_end_date && event.weekend_end_date >= todayIso) {
+        return true;
+      }
+      return event.sessions.some(
+        (s) => s.start_time_utc && Date.parse(s.start_time_utc) > now.getTime(),
+      );
+    })
+    .sort((a, b) => a.round - b.round);
 }
 
 export const calendarService = {
@@ -259,6 +291,7 @@ export const calendarService = {
         nextSession: null,
         upcomingWeekends: [],
         schedules: {},
+        schedulesByEventId: {},
         device: mockCalendarData.device,
         howItWorks: mockCalendarData.howItWorks,
       };
@@ -296,11 +329,19 @@ export const calendarService = {
       schedules.sprint = mapWeekendSchedule(sprintEvent, 'sprint');
     }
 
+    const schedulesByEventId: Record<string, WeekendSchedule> = {};
+    for (const event of calendar.events) {
+      const format: WeekendFormat =
+        event.weekend_type === 'sprint' ? 'sprint' : 'standard';
+      schedulesByEventId[event.event_id] = mapWeekendSchedule(event, format);
+    }
+
     return {
       season: calendar.season,
       nextSession: mapNextSession(nextSessionResult),
       upcomingWeekends: upcomingEvents.map(mapRaceWeekend),
       schedules,
+      schedulesByEventId,
       device: mockCalendarData.device,
       howItWorks: mockCalendarData.howItWorks,
     };

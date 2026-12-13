@@ -5,8 +5,10 @@ import { StatusBadge } from './StatusBadge';
 
 interface SessionScheduleSectionProps {
   selectedFormat: WeekendFormat;
+  selectedEventId: string | null;
   onSelectFormat: (format: WeekendFormat) => void;
   schedules: Partial<Record<WeekendFormat, WeekendSchedule>>;
+  schedulesByEventId?: Record<string, WeekendSchedule>;
   isLoading: boolean;
   errorMessage?: string | null;
 }
@@ -18,12 +20,21 @@ const FORMAT_TABS: { id: WeekendFormat; label: string }[] = [
 
 export function SessionScheduleSection({
   selectedFormat,
+  selectedEventId,
   onSelectFormat,
   schedules,
+  schedulesByEventId,
   isLoading,
   errorMessage,
 }: SessionScheduleSectionProps) {
-  const activeSchedule = schedules[selectedFormat];
+  const selectedEventSchedule =
+    selectedEventId && schedulesByEventId
+      ? schedulesByEventId[selectedEventId]
+      : undefined;
+  const activeSchedule =
+    selectedEventSchedule?.format === selectedFormat
+      ? selectedEventSchedule
+      : schedules[selectedFormat];
 
   function handleTabKeyDown(
     event: KeyboardEvent<HTMLButtonElement>,
@@ -95,7 +106,7 @@ export function SessionScheduleSection({
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={selectedFormat}
+              key={`${selectedFormat}-${selectedEventId ?? 'default'}`}
               role="tabpanel"
               id={`panel-${selectedFormat}`}
               aria-labelledby={`tab-${selectedFormat}`}
@@ -147,7 +158,13 @@ export function SessionScheduleSection({
                               aria-hidden="true"
                             />
                           )}
-                          <span className="font-headline text-headline-sm text-on-surface">
+                          <span
+                            className={`font-headline text-headline-sm ${
+                              session.status === 'cancelled'
+                                ? 'line-through text-on-surface-variant'
+                                : 'text-on-surface'
+                            }`}
+                          >
                             {session.name}
                           </span>
                         </div>
@@ -164,7 +181,8 @@ export function SessionScheduleSection({
 
                         <span
                           className={`col-span-3 sm:col-span-2 font-mono text-mono-md tabular-nums ${
-                            session.status === 'tba'
+                            session.status === 'tba' ||
+                            session.status === 'cancelled'
                               ? 'text-on-surface-variant'
                               : 'text-on-surface'
                           }`}

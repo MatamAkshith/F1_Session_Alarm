@@ -76,7 +76,12 @@ export interface BackendApiErrorBody {
 // Frontend Presentation Models
 // ============================================================================
 
-export type SessionStatus = 'confirmed' | 'tba';
+export type SessionStatus =
+  | 'confirmed'
+  | 'rescheduled'
+  | 'tba'
+  | 'cancelled'
+  | 'completed';
 
 export type WeekendFormat = 'standard' | 'sprint';
 
@@ -145,6 +150,7 @@ export interface CalendarPageData {
   nextSession: NextSession | null;
   upcomingWeekends: RaceWeekend[];
   schedules: Partial<Record<WeekendFormat, WeekendSchedule>>;
+  schedulesByEventId?: Record<string, WeekendSchedule>;
   device: DeviceShowcaseData;
   howItWorks: HowItWorksStep[];
 }
