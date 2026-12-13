@@ -18,8 +18,8 @@ export const mockCalendarData: CalendarPageData = {
     circuitLocation: 'Albert Park Circuit • Melbourne, Australia',
     status: 'confirmed',
     statusLabel: 'CONFIRMED',
-    startTimeLabel: 'SUN, MAR 15 • 15:00 AEDT (LOCAL)',
-    tftStartTimeLabel: 'SUN MAR 15 • 15:00',
+    startTimeLabel: 'SUN, MAR 15 • 09:30 IST',
+    tftStartTimeLabel: 'SUN MAR 15 • 09:30 IST',
     targetTimestamp: new Date(Date.now() + INITIAL_OFFSET_MS).toISOString(),
   },
   upcomingWeekends: [
@@ -64,7 +64,7 @@ export const mockCalendarData: CalendarPageData = {
       grandPrixName: 'Australian Grand Prix',
       format: 'standard',
       grandPrixTitle: 'Australian Grand Prix — Standard Weekend',
-      timezoneLabel: 'LOCAL TIME (AEDT)',
+      timezoneLabel: 'ALL TIMES IN IST (UTC+05:30)',
       sessions: [
         {
           id: 'aus-fp1',
@@ -115,7 +115,7 @@ export const mockCalendarData: CalendarPageData = {
       grandPrixName: 'Chinese Grand Prix',
       format: 'sprint',
       grandPrixTitle: 'Chinese Grand Prix — Sprint Weekend',
-      timezoneLabel: 'LOCAL TIME (CST)',
+      timezoneLabel: 'ALL TIMES IN IST (UTC+05:30)',
       sessions: [
         {
           id: 'chn-fp1',

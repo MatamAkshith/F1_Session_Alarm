@@ -1,4 +1,11 @@
 import { mockCalendarData } from '../data/mockCalendar';
+import {
+  IST_TIMEZONE_LABEL,
+  formatISTHeroDateTime,
+  formatISTTftDateTime,
+  formatISTTime,
+  formatISTWeekdayAndDate,
+} from '../utils/dateTime';
 import type {
   BackendCalendar,
   BackendEvent,
@@ -40,35 +47,6 @@ function mapSessionStatus(status: BackendSessionStatus): SessionStatus {
     case 'TBA':
     default:
       return 'tba';
-  }
-}
-
-function formatInTimezone(
-  isoUtc: string,
-  timeZone: string,
-  options: Intl.DateTimeFormatOptions,
-): string {
-  try {
-    return new Intl.DateTimeFormat('en-US', { ...options, timeZone }).format(
-      new Date(isoUtc),
-    );
-  } catch {
-    return new Intl.DateTimeFormat('en-US', {
-      ...options,
-      timeZone: 'UTC',
-    }).format(new Date(isoUtc));
-  }
-}
-
-function getTimezoneAbbr(isoUtc: string, timeZone: string): string {
-  try {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      timeZoneName: 'short',
-    }).formatToParts(new Date(isoUtc));
-    return parts.find((p) => p.type === 'timeZoneName')?.value ?? 'LOCAL';
-  } catch {
-    return 'UTC';
   }
 }
 
@@ -152,25 +130,12 @@ function mapNextSession(
     session.status === 'CONFIRMED' || session.status === 'RESCHEDULED';
   const startUtc = isCountdownEligible ? session.start_time_utc : null;
 
-  let startTimeLabel = 'TIME TBA';
-  let tftStartTimeLabel = 'TIME TBA';
-  if (startUtc) {
-    const weekday = formatInTimezone(startUtc, event.timezone, {
-      weekday: 'short',
-    }).toUpperCase();
-    const monthDay = formatInTimezone(startUtc, event.timezone, {
-      month: 'short',
-      day: 'numeric',
-    }).toUpperCase();
-    const time24 = formatInTimezone(startUtc, event.timezone, {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-    const tzAbbr = getTimezoneAbbr(startUtc, event.timezone);
-    startTimeLabel = `${weekday}, ${monthDay} • ${time24} ${tzAbbr} (LOCAL)`;
-    tftStartTimeLabel = `${weekday} ${monthDay} • ${time24}`;
-  }
+  const startTimeLabel = startUtc
+    ? formatISTHeroDateTime(startUtc)
+    : 'TIME TBA';
+  const tftStartTimeLabel = startUtc
+    ? formatISTTftDateTime(startUtc)
+    : 'TIME TBA';
 
   return {
     eventId: event.event_id,
@@ -206,10 +171,7 @@ function mapRaceWeekend(event: BackendEvent): RaceWeekend {
   };
 }
 
-function mapSessionItem(
-  session: BackendSession,
-  timeZone: string,
-): SessionItem {
+function mapSessionItem(session: BackendSession): SessionItem {
   const status = mapSessionStatus(session.status);
   const hasTime =
     Boolean(session.start_time_utc) &&
@@ -219,20 +181,8 @@ function mapSessionItem(
   return {
     id: session.session_id,
     name: SESSION_LABELS[session.type],
-    dayLabel: hasTime
-      ? formatInTimezone(session.start_time_utc!, timeZone, {
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric',
-        })
-      : 'TBA',
-    timeLabel: hasTime
-      ? formatInTimezone(session.start_time_utc!, timeZone, {
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        })
-      : '--:--',
+    dayLabel: hasTime ? formatISTWeekdayAndDate(session.start_time_utc!) : 'TBA',
+    timeLabel: hasTime ? formatISTTime(session.start_time_utc!) : '--:--',
     status,
     statusLabel: session.status,
     isPrimary: session.type === 'RACE',
@@ -244,10 +194,6 @@ function mapWeekendSchedule(
   format: WeekendFormat,
 ): WeekendSchedule {
   const formatTitle = format === 'sprint' ? 'Sprint Weekend' : 'Standard Weekend';
-  const sampleSession = event.sessions.find((s) => s.start_time_utc);
-  const tzAbbr = sampleSession?.start_time_utc
-    ? getTimezoneAbbr(sampleSession.start_time_utc, event.timezone)
-    : event.timezone;
 
   return {
     eventId: event.event_id,
@@ -255,8 +201,8 @@ function mapWeekendSchedule(
     grandPrixName: event.name,
     format,
     grandPrixTitle: `${event.name} — ${formatTitle}`,
-    timezoneLabel: `LOCAL TIME (${tzAbbr})`,
-    sessions: event.sessions.map((s) => mapSessionItem(s, event.timezone)),
+    timezoneLabel: IST_TIMEZONE_LABEL,
+    sessions: event.sessions.map(mapSessionItem),
   };
 }
 

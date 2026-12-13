@@ -38,8 +38,8 @@ export function UpcomingWeekendsSection({
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
             <p className="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
-              Explore upcoming Grand Prix rounds, weekend formats, and local
-              session schedules.
+              Explore upcoming Grand Prix rounds, weekend formats, and session
+              schedules in Indian Standard Time.
             </p>
             {hasMore && (
               <button

@@ -36,7 +36,7 @@ export function SessionScheduleSection({
           </div>
           <p className="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
             Select any Grand Prix weekend above to inspect its official
-            session order, local start times, and confirmation status.
+            session order, IST start times, and confirmation status.
           </p>
         </div>
 
