@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-label="Algarve International Circuit (Portimão) layout schematic">
+  <rect width="960" height="540" fill="#E3E2E4" />
+  <!-- Original vector schematic of Algarve International Circuit (Portimao) -->
+  <path d="M210 385 L540 385 C595 385 620 350 610 305 C602 270 555 258 535 230 C515 200 555 155 615 155 C685 155 755 180 770 225 C785 270 730 310 685 330 C645 348 635 395 690 415 C750 435 815 390 825 320 C835 240 785 125 655 105 C530 86 435 150 385 170 C335 190 275 145 215 175 C165 200 175 265 225 280 C275 295 275 335 215 345 C170 352 165 385 210 385 Z" stroke="#1B1C1E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="340" y1="365" x2="340" y2="405" stroke="#C00500" stroke-width="6" />
+  <polygon points="390,375 412,385 390,395" fill="#C00500" />
+  <text x="480" y="485" text-anchor="middle" fill="#1B1C1E" font-family="monospace" font-size="16" font-weight="600" letter-spacing="1.2">ALGARVE INTERNATIONAL CIRCUIT (PORTIMÃO) • SCHEMATIC</text>
+</svg>

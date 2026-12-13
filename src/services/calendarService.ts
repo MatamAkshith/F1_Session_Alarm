@@ -98,45 +98,42 @@ function formatDateRange(
     : `${monthStart} ${d1}–${monthEnd} ${d2}`;
 }
 
+const CIRCUIT_MAP_BY_EVENT_ID: Record<string, string> = {
+  '2027-bahrain': '/images/circuits/bahrain-circuit-map.png',
+  '2027-saudi-arabia': '/images/circuits/jeddah-circuit-map.png',
+  '2027-australia': '/images/circuits/albert-park-circuit-map.png',
+  '2027-japan': '/images/circuits/suzuka-circuit-map.png',
+  '2027-china': '/images/circuits/shanghai-circuit-map.png',
+  '2027-miami': '/images/circuits/miami-circuit-map.png',
+  '2027-canada': '/images/circuits/montreal-circuit-map.png',
+  '2027-monaco': '/images/circuits/monaco-circuit-map.png',
+  '2027-portugal': '/images/circuits/algarve-circuit-map.svg',
+  '2027-great-britain': '/images/circuits/silverstone-circuit-map.png',
+  '2027-austria': '/images/circuits/austria-circuit-map.png',
+  '2027-belgium': '/images/circuits/spa-circuit-map.png',
+  '2027-hungary': '/images/circuits/hungaroring-circuit-map.png',
+  '2027-italy': '/images/circuits/monza-circuit-map.png',
+  '2027-spain': '/images/circuits/madrid-circuit-map.png',
+  '2027-azerbaijan': '/images/circuits/baku-circuit-map.png',
+  '2027-turkiye': '/images/circuits/istanbul-circuit-map.png',
+  '2027-singapore': '/images/circuits/singapore-circuit-map.png',
+  '2027-united-states': '/images/circuits/cota-circuit-map.png',
+  '2027-mexico': '/images/circuits/mexico-circuit-map.png',
+  '2027-brazil': '/images/circuits/interlagos-circuit-map.png',
+  '2027-las-vegas': '/images/circuits/las-vegas-circuit-map.png',
+  '2027-qatar': '/images/circuits/lusail-circuit-map.png',
+  '2027-abu-dhabi': '/images/circuits/yas-marina-circuit-map.png',
+};
+
 function resolveCircuitImage(event: BackendEvent): {
   imageUrl: string;
   imageAlt: string;
 } {
-  const haystack =
-    `${event.event_id} ${event.name} ${event.circuit ?? ''}`.toLowerCase();
-
-  if (haystack.includes('bahrain') || haystack.includes('sakhir')) {
+  const mappedUrl = CIRCUIT_MAP_BY_EVENT_ID[event.event_id];
+  if (mappedUrl) {
     return {
-      imageUrl: '/images/circuits/bahrain-circuit.jpg',
-      imageAlt: `${event.circuit ?? event.name} pit straight and grandstand`,
-    };
-  }
-  if (haystack.includes('saudi') || haystack.includes('jeddah')) {
-    return {
-      imageUrl: '/images/circuits/jeddah-circuit.png',
-      imageAlt: `${event.circuit ?? event.name} aerial view`,
-    };
-  }
-  if (
-    haystack.includes('australia') ||
-    haystack.includes('albert park') ||
-    haystack.includes('melbourne')
-  ) {
-    return {
-      imageUrl: '/images/circuits/albert-park-circuit.jpg',
-      imageAlt: `${event.circuit ?? event.name} main straight`,
-    };
-  }
-  if (haystack.includes('china') || haystack.includes('shanghai')) {
-    return {
-      imageUrl: '/images/circuits/shanghai-circuit.jpg',
-      imageAlt: `${event.circuit ?? event.name} main grandstand and track`,
-    };
-  }
-  if (haystack.includes('japan') || haystack.includes('suzuka')) {
-    return {
-      imageUrl: '/images/circuits/suzuka-circuit.jpg',
-      imageAlt: `Aerial view of ${event.circuit ?? event.name}`,
+      imageUrl: mappedUrl,
+      imageAlt: `${event.circuit ?? event.name} circuit layout map`,
     };
   }
 

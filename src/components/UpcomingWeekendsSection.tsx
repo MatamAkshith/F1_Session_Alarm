@@ -85,12 +85,12 @@ export function UpcomingWeekendsSection({
                 }
                 className="group flex flex-col h-full bg-surface-container hover:bg-surface-container-high border border-outline-variant hover:border-outline rounded-md overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               >
-                <div className="relative aspect-video w-full bg-surface-container-lowest overflow-hidden">
+                <div className="relative aspect-video w-full bg-secondary overflow-hidden p-gutter-md">
                   <SafeImage
                     src={weekend.imageUrl}
                     alt={weekend.imageAlt}
                     fallbackTitle={weekend.roundLabel}
-                    className="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
+                    className="w-full h-full object-contain object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                     loading="lazy"
                   />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-surface-container-lowest text-on-surface font-mono text-label-sm uppercase border border-outline-variant">
